@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLaunch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">NovaLaunch</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <button id="mode-toggle">🌙</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Launch Smarter with <span>NovaLaunch</span></h1>
+    <p class="tagline">Helping startups scale faster 🚀 with modern design & tools</p>
+    <p class="desc">NovaLaunch is a modern SaaS platform designed to help businesses scale faster, manage smarter, and grow globally. With an elegant interface, seamless user experience, and powerful features, NovaLaunch empowers startups and enterprises to unlock their full potential in the digital era.</p>
+    <button class="get-started">Get Started</button>
+  </section>
+
+  <!-- Moving Quote -->
+  <div class="quote-bar">
+    <p>"Innovation distinguishes between a leader and a follower." – Steve Jobs</p>
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <h2>Our Features</h2>
+    <div class="feature-grid">
+      <div class="card fade-up">⚡ Fast & Responsive <p>Experience blazing fast load times with responsive layouts on all devices.</p></div>
+      <div class="card fade-up">🔒 Secure by Design <p>Advanced security protocols to protect your data & users.</p></div>
+      <div class="card fade-up">🌍 Global Accessibility <p>Optimized for global reach with multi-language support.</p></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing">
+    <h2>Pricing Plans</h2>
+    <div class="pricing-grid">
+      <div class="card fade-up">
+        <h3>Basic</h3>
+        <p class="price">$19/mo</p>
+        <ul>
+          <li>✔ Starter Features</li>
+          <li>✔ Email Support</li>
+          <li>✔ Community Access</li>
+        </ul>
+      </div>
+      <div class="card fade-up">
+        <h3>Pro</h3>
+        <p class="price">$49/mo</p>
+        <ul>
+          <li>✔ All Basic Features</li>
+          <li>✔ Priority Support</li>
+          <li>✔ Advanced Analytics</li>
+        </ul>
+      </div>
+      <div class="card fade-up">
+        <h3>Premium</h3>
+        <p class="price">$99/mo</p>
+        <ul>
+          <li>✔ All Pro Features</li>
+          <li>✔ 24/7 Dedicated Support</li>
+          <li>✔ Unlimited Access</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="reviews">
+    <h2>What Clients Say</h2>
+    <div class="review-grid">
+      <div class="card fade-up">
+        <p>"NovaLaunch transformed our startup journey!"</p>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <h4>- Sarah Johnson</h4>
+      </div>
+      <div class="card fade-up">
+        <p>"Great service and very professional. Highly recommended.."</p>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <h4>- Ahmed Khan</h4>
+      </div>
+      <div class="card fade-up">
+        <p>"Reliable and innovative solutions. Truly impressed!"</p>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <h4>- Emily Davis</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box fade-up">
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+        <p class="success-msg" style="display:none;">✅ Message Sent Successfully!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="socials">
+      <a href="#">🔗 LinkedIn</a>
+      <a href="#">🐦 Twitter</a>
+      <a href="#">💻 GitHub</a>
+    </div>
+    <p class="copy">&copy; 2025 NovaLaunch. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Dark/Light Mode
+    const toggleBtn = document.getElementById("mode-toggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    // Contact Success Message
+    const form = document.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.querySelector(".success-msg").style.display = "block";
+    });
+
+    // Scroll Animation
+    const fadeElements = document.querySelectorAll(".fade-up");
+    window.addEventListener("scroll", () => {
+      fadeElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add("visible");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
